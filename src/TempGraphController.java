@@ -13,12 +13,14 @@ public class TempGraphController {
 
 	public void initialize() {
 		drawGraph();
-
 	}
 
 	@FXML
 	void nextPressed(ActionEvent event) {
-
+		GraphicsContext gc = canvas.getGraphicsContext2D();
+		gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
+		tl.advanceYear();
+		drawGraph();
 	}
 
 	private void drawGraph() {
@@ -33,6 +35,7 @@ public class TempGraphController {
 		gc.strokeLine(spoint, gch - spoint, gcw, gch - spoint);
 		int min = isMin(tempt);
 		int max = isMax(tempt);
+		gc.strokeText(" " + tl.getThisYear(), gcw / 2, 20);
 		for (int i = 0; i < 12; i++) {
 			double x = tempt[i];
 			if (i == min)
@@ -41,9 +44,12 @@ public class TempGraphController {
 				gc.setFill(Color.RED);
 			else
 				gc.setFill(Color.GRAY);
+			gc.strokeText(" " + x, spoint + (gcw / xax) * i, gch - spoint - (x * gch / yax));
 			gc.strokeText(" " + (i + 1), spoint + (gcw / xax * (i)), gch - spoint / 2);
 			gc.fillRect(spoint + (gcw / xax) * i, gch - spoint - (x * gch / yax), (gcw / xax), x * gch / yax);
-
+		}
+		for (int i = 0; i < yax; i = i + 2) {
+			gc.strokeText(" " + i + " _", spoint / 2, gch - spoint - (gch / yax) * i);
 		}
 
 	}
